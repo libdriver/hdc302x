@@ -13,7 +13,7 @@ var searchData=
   ['hdc302x_5flow_5fpower_5fmode_5f1_10',['HDC302X_LOW_POWER_MODE_1',['../group__hdc302x__base__driver.html#ggab1789035038fe974e58f9105303b2283ae88e655b52c02cb1d7de1645d3c05dee',1,'driver_hdc302x.h']]],
   ['hdc302x_5flow_5fpower_5fmode_5f2_11',['HDC302X_LOW_POWER_MODE_2',['../group__hdc302x__base__driver.html#ggab1789035038fe974e58f9105303b2283ab5c8803dce64b0543c58a8e9dfb28c19',1,'driver_hdc302x.h']]],
   ['hdc302x_5flow_5fpower_5fmode_5f3_12',['HDC302X_LOW_POWER_MODE_3',['../group__hdc302x__base__driver.html#ggab1789035038fe974e58f9105303b2283a14f194dbdfce91c7d3a4d90768c5a953',1,'driver_hdc302x.h']]],
-  ['hdc302x_5fstatus_5fchecksum_5fvery_13',['HDC302X_STATUS_CHECKSUM_VERY',['../group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a64234e36595f059be58315f18b483ffb',1,'driver_hdc302x.h']]],
+  ['hdc302x_5fstatus_5fchecksum_5fverify_13',['HDC302X_STATUS_CHECKSUM_VERIFY',['../group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692ab6046f0b297007e6258022877a43883c',1,'driver_hdc302x.h']]],
   ['hdc302x_5fstatus_5fdevice_5freset_5fdetected_14',['HDC302X_STATUS_DEVICE_RESET_DETECTED',['../group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a7cd975142513305ad8f6375ec13971c2',1,'driver_hdc302x.h']]],
   ['hdc302x_5fstatus_5fheater_15',['HDC302X_STATUS_HEATER',['../group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a57c4e12f025629c8fba5b26b3800b6df',1,'driver_hdc302x.h']]],
   ['hdc302x_5fstatus_5foverall_5falert_16',['HDC302X_STATUS_OVERALL_ALERT',['../group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a1c7af22fbb0944f2d34699bd16680fa2',1,'driver_hdc302x.h']]],

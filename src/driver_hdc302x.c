@@ -2218,11 +2218,11 @@ uint8_t hdc302x_irq_handler(hdc302x_handle_t *handle)
                 handle->receive_callback(HDC302X_STATUS_DEVICE_RESET_DETECTED);      /* run the callback */
             }
         }
-        if ((prev & HDC302X_STATUS_CHECKSUM_VERY) != 0)                              /* check checksum very */
+        if ((prev & HDC302X_STATUS_CHECKSUM_VERIFY) != 0)                            /* check checksum verify */
         {
             if (handle->receive_callback != NULL)                                    /* not null */
             {
-                handle->receive_callback(HDC302X_STATUS_CHECKSUM_VERY);              /* run the callback */
+                handle->receive_callback(HDC302X_STATUS_CHECKSUM_VERIFY);            /* run the callback */
             }
         }
     }
@@ -2317,35 +2317,45 @@ uint8_t hdc302x_alert_threshold_convert_to_data(hdc302x_handle_t *handle, uint16
 uint8_t hdc302x_offset_convert_to_register(hdc302x_handle_t *handle, uint8_t temperature_symbol, float temperature_deg,
                                            uint8_t humidity_symbol, float humidity_percentage, uint16_t *reg)
 {
-    uint16_t temperature;
-    uint16_t humidity;
+    uint32_t temp_raw;
+    uint32_t hum_raw;
     uint8_t temperature_reg8;
     uint8_t humidity_reg8;
     
-    if (handle == NULL)                                                             /* check handle */
+    if (handle == NULL)                                                        /* check handle */
     {
-        return 2;                                                                   /* return error */
+        return 2;                                                              /* return error */
     }
-    if (handle->inited != 1)                                                        /* check handle initialization */
+    if (handle->inited != 1)                                                   /* check handle initialization */
     {
-        return 3;                                                                   /* return error */
+        return 3;                                                              /* return error */
     }
     
-    humidity = (uint16_t)(humidity_percentage / 100.0f * 65535.0f);                 /* convert humidity */
-    temperature = (uint16_t)((temperature_deg + 45.0f) / 175.0f * 65535.0f);        /* convert temperature */
-    temperature_reg8 = (temperature >> 6) & 0x7F;                                   /* convert temperature */
-    if (temperature_symbol != 0)                                                    /* positive */
+    temp_raw = (uint32_t)(temperature_deg * 1024.0f / 175.0f + 0.5f);          /* convert temperature with rounding */
+    if (temp_raw > 0x7F)                                                       /* check max 7 bits */
     {
-        temperature_reg8 |= 1 << 7;                                                 /* set sign */
+        temp_raw = 0x7F;                                                       /* set max */
     }
-    humidity_reg8 = (humidity >> 7) & 0x7F;                                         /* convert humidity */
-    if (humidity_symbol != 0)                                                       /* positive */
+    temperature_reg8 = (uint8_t)temp_raw;                                      /* set magnitude */
+    if (temperature_symbol != 0)                                               /* positive */
     {
-        humidity_reg8 |= 1 << 7;                                                    /* set sign */
+        temperature_reg8 |= (1 << 7);                                          /* set sign bit */
     }
-    *reg = ((uint16_t)humidity_reg8) << 8 | temperature_reg8;                       /* set reg */
     
-    return 0;                                                                       /* success return 0 */
+    hum_raw = (uint32_t)(humidity_percentage * 512.0f / 100.0f + 0.5f);        /* convert humidity with rounding */
+    if (hum_raw > 0x7F)                                                        /* check max 7 bits */
+    {
+        hum_raw = 0x7F;                                                        /* set max */
+    }
+    humidity_reg8 = (uint8_t)hum_raw;                                          /* set magnitude */
+    if (humidity_symbol != 0)                                                  /* positive */
+    {
+        humidity_reg8 |= (1 << 7);                                             /* set sign bit */
+    }
+    
+    *reg = ((uint16_t)humidity_reg8) << 8 | temperature_reg8;                  /* set reg */
+    
+    return 0;                                                                  /* success return 0 */
 }
 
 /**
@@ -2368,45 +2378,41 @@ uint8_t hdc302x_offset_convert_to_data(hdc302x_handle_t *handle, uint16_t reg,
 {
     uint8_t temperature_reg8;
     uint8_t humidity_reg8;
-    uint16_t temperature;
-    uint16_t humidity;
     
-    if (handle == NULL)                                                         /* check handle */
+    if (handle == NULL)                                                   /* check handle */
     {
-        return 2;                                                               /* return error */
+        return 2;                                                         /* return error */
     }
-    if (handle->inited != 1)                                                    /* check handle initialization */
+    if (handle->inited != 1)                                              /* check handle initialization */
     {
-        return 3;                                                               /* return error */
+        return 3;                                                         /* return error */
     }
     
-    temperature_reg8 = reg & 0xFF;                                              /* set temperature */
-    if ((temperature_reg8 >> 7) != 0)                                           /* check sign */
+    temperature_reg8 = reg & 0xFF;                                        /* get low byte */
+    if ((temperature_reg8 >> 7) != 0)                                     /* check sign */
     {
-        *temperature_symbol = 1;                                                /* set 1 */
+        *temperature_symbol = 1;                                          /* positive */
     }
     else
     {
-        *temperature_symbol = 0;                                                /* set 0 */
+        *temperature_symbol = 0;                                          /* negative */
     }
-    temperature_reg8 &= ~(1 << 7);                                              /* clear symbol */
-    humidity_reg8 = (reg >> 8) & 0xFF;                                          /* set humidity */
-    if ((humidity_reg8 >> 7) != 0)                                              /* check sign */
+    temperature_reg8 &= 0x7F;                                             /* clear symbol bit to get magnitude */
+    *temperature_deg = (float)temperature_reg8 * 175.0f / 1024.0f;        /* convert temperature offset */
+    
+    humidity_reg8 = (reg >> 8) & 0xFF;                                    /* get high byte */
+    if ((humidity_reg8 >> 7) != 0)                                        /* check sign */
     {
-        *humidity_symbol = 1;                                                   /* set 1 */
+        *humidity_symbol = 1;                                             /* positive */
     }
     else
     {
-        *humidity_symbol = 0;                                                   /* set 0 */
+        *humidity_symbol = 0;                                             /* negative */
     }
-    humidity_reg8 &= ~(1 << 7);                                                 /* clear symbol */
-    temperature = temperature_reg8 << 6;                                        /* convert temperature */
-    temperature |= 1 << 14;                                                     /* set temperature */
-    humidity = humidity_reg8 << 7;                                              /* convert humidity */
-    *temperature_deg = (float)(temperature) / 65535.0f * 175.0f - 45.0f;        /* convert temperature */
-    *humidity_percentage = (float)(humidity) / 65535.0f * 100.0f;               /* convert humidity */
+    humidity_reg8 &= 0x7F;                                                /* clear symbol bit to get magnitude */
+    *humidity_percentage = (float)humidity_reg8 * 100.0f / 512.0f;        /* convert humidity offset */
     
-    return 0;                                                                   /* success return 0 */
+    return 0;                                                             /* success return 0 */
 }
 
 /**
