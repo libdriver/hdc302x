@@ -56,7 +56,7 @@ var group__hdc302x__base__driver =
       [ "HDC302X_STATUS_T_HIGH_TRACKING_ALERT", "group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a2dd4685a5d1e61fc8cf26d9c7d010593", null ],
       [ "HDC302X_STATUS_T_LOW_TRACKING_ALERT", "group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a4cec0d219610b4ff52dbd87c210104bc", null ],
       [ "HDC302X_STATUS_DEVICE_RESET_DETECTED", "group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a7cd975142513305ad8f6375ec13971c2", null ],
-      [ "HDC302X_STATUS_CHECKSUM_VERY", "group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692a64234e36595f059be58315f18b483ffb", null ]
+      [ "HDC302X_STATUS_CHECKSUM_VERIFY", "group__hdc302x__base__driver.html#gga18c9f711bd85369593021135352ea692ab6046f0b297007e6258022877a43883c", null ]
     ] ],
     [ "hdc302x_alert_threshold_convert_to_data", "group__hdc302x__base__driver.html#ga040b0c13fa6da1f0fa92554d04014b88", null ],
     [ "hdc302x_alert_threshold_convert_to_register", "group__hdc302x__base__driver.html#ga9a3c1bd4b865a6326aba405a5396dfcf", null ],

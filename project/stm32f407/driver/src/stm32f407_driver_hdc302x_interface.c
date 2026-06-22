@@ -201,7 +201,7 @@ void hdc302x_interface_receive_callback(uint16_t type)
             
             break;
         }
-        case HDC302X_STATUS_CHECKSUM_VERY :
+        case HDC302X_STATUS_CHECKSUM_VERIFY :
         {
             hdc302x_interface_debug_print("hdc302x: irq checksum.\n");
             

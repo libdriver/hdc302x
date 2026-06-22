@@ -105,7 +105,7 @@ typedef enum
     HDC302X_STATUS_T_LOW_TRACKING_ALERT   = (1 << 6),         /**< 0 = no t low alert, 1 = t low alert */
     HDC302X_STATUS_DEVICE_RESET_DETECTED  = (1 << 4),         /**< 0 = no reset detected since last clearing of status register 
                                                                    1 = device reset detected */
-    HDC302X_STATUS_CHECKSUM_VERY          = (1 << 0),         /**< 0 = pass 1 = fail */
+    HDC302X_STATUS_CHECKSUM_VERIFY        = (1 << 0),         /**< 0 = pass 1 = fail */
 } hdc302x_status_t;
 
 /**
